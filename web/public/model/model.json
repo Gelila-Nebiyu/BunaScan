@@ -1,0 +1,143 @@
+{
+ "name": "BunaScan leaf classifier",
+ "arch": "MobileNetV3-Large (timm mobilenetv3_large_100)",
+ "input_size": 224,
+ "classes": [
+  "healthy",
+  "leaf_spot",
+  "rust"
+ ],
+ "abstain_below": 0.7,
+ "dataset": {
+  "name": "Coffee leaf dataset by phytosanitary class",
+  "url": "https://data.mendeley.com/datasets/mfpxg4y65r/2",
+  "license": "CC BY 4.0"
+ },
+ "size_mb": 11.0,
+ "export": {
+  "weights": "fp16",
+  "max_probability_difference": 0.00157,
+  "same_prediction": "16/16",
+  "max_heatmap_difference": 0.0052
+ },
+ "metrics": {
+  "test_images": 226,
+  "accuracy": 0.9734513274336283,
+  "accuracy_ci95": [
+   0.9432989021306509,
+   0.9877771084783945
+  ],
+  "macro_f1": 0.9734649989027869,
+  "per_class": [
+   {
+    "precision": 0.9375,
+    "recall": 1.0,
+    "f1": 0.967741935483871,
+    "support": 75
+   },
+   {
+    "precision": 1.0,
+    "recall": 0.9736842105263158,
+    "f1": 0.9866666666666666,
+    "support": 76
+   },
+   {
+    "precision": 0.9861111111111112,
+    "recall": 0.9466666666666667,
+    "f1": 0.9659863945578231,
+    "support": 75
+   }
+  ],
+  "ece": 0.01385380921110638,
+  "selective": [
+   {
+    "threshold": 0.5,
+    "coverage": 0.995575221238938,
+    "accuracy": 0.9777777777777777
+   },
+   {
+    "threshold": 0.6,
+    "coverage": 0.9778761061946902,
+    "accuracy": 0.9864253393665159
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.9690265486725663,
+    "accuracy": 0.9863013698630136
+   },
+   {
+    "threshold": 0.8,
+    "coverage": 0.9469026548672567,
+    "accuracy": 0.985981308411215
+   },
+   {
+    "threshold": 0.9,
+    "coverage": 0.9247787610619469,
+    "accuracy": 0.9904306220095693
+   }
+  ],
+  "stress": [
+   {
+    "name": "Original photos",
+    "accuracy": 0.9734513274336283
+   },
+   {
+    "name": "Slightly blurry",
+    "accuracy": 0.9690265486725663
+   },
+   {
+    "name": "Very blurry",
+    "accuracy": 0.911504424778761
+   },
+   {
+    "name": "Dim light",
+    "accuracy": 0.9380530973451328
+   },
+   {
+    "name": "Harsh sun (overexposed)",
+    "accuracy": 0.8893805309734514
+   },
+   {
+    "name": "Dark shadow over half the leaf",
+    "accuracy": 0.8805309734513275
+   },
+   {
+    "name": "Yellow colour cast",
+    "accuracy": 0.9203539823008849
+   },
+   {
+    "name": "Heavy compression (JPEG 10)",
+    "accuracy": 0.7566371681415929
+   },
+   {
+    "name": "Grainy (noise)",
+    "accuracy": 0.9513274336283186
+   },
+   {
+    "name": "Low resolution (48 px)",
+    "accuracy": 0.9424778761061947
+   },
+   {
+    "name": "Only half the leaf in frame",
+    "accuracy": 0.9823008849557522
+   },
+   {
+    "name": "Leaf on a different background",
+    "accuracy": 0.9026548672566371
+   },
+   {
+    "name": "Photo turned sideways",
+    "accuracy": 0.9424778761061947
+   },
+   {
+    "name": "Tilted 25 degrees",
+    "accuracy": 0.9203539823008849
+   }
+  ],
+  "classes": [
+   "healthy",
+   "leaf_spot",
+   "rust"
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "items": [
+  {
+   "file": "healthy_1.jpg",
+   "label": "healthy",
+   "credit": "Coffee leaf dataset by phytosanitary class, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2"
+  },
+  {
+   "file": "healthy_2.jpg",
+   "label": "healthy",
+   "credit": "Coffee leaf dataset by phytosanitary class, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2"
+  },
+  {
+   "file": "healthy_3.jpg",
+   "label": "healthy",
+   "credit": "Coffee leaf dataset by phytosanitary class, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2"
+  },
+  {
+   "file": "leaf_spot_1.jpg",
+   "label": "leaf_spot",
+   "credit": "Coffee leaf dataset by phytosanitary class, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2"
+  },
+  {
+   "file": "leaf_spot_2.jpg",
+   "label": "leaf_spot",
+   "credit": "Coffee leaf dataset by phytosanitary class, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2"
+  },
+  {
+   "file": "leaf_spot_3.jpg",
+   "label": "leaf_spot",
+   "credit": "Coffee leaf dataset by phytosanitary class, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2"
+  },
+  {
+   "file": "rust_1.jpg",
+   "label": "rust",
+   "credit": "Coffee leaf dataset by phytosanitary class, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2"
+  },
+  {
+   "file": "rust_2.jpg",
+   "label": "rust",
+   "credit": "Coffee leaf dataset by phytosanitary class, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2"
+  },
+  {
+   "file": "rust_3.jpg",
+   "label": "rust",
+   "credit": "Coffee leaf dataset by phytosanitary class, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2"
+  }
+ ],
+ "credit": "Coffee leaf dataset by phytosanitary class, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2"
+}

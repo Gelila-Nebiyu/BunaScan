@@ -1,0 +1,13 @@
+node_modules/
+web/dist/
+web/public/ort/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+runs/
+data/
+*.pt
+*.zip
+.DS_Store
