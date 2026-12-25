@@ -1,8 +1,8 @@
 import * as ort from "onnxruntime-web/wasm";
 import { normalise, resizeAxis } from "./image";
 import type { ModelInfo, Prediction } from "./types";
+import { BASE } from "./base";
 
-const BASE = import.meta.env.BASE_URL;
 ort.env.wasm.numThreads = 1; // GitHub Pages cannot send the headers multi-threading needs
 ort.env.wasm.proxy = false;
 ort.env.wasm.wasmPaths = `${BASE}ort/`;

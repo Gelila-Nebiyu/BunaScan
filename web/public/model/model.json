@@ -11,7 +11,9 @@
  "dataset": {
   "name": "Coffee leaf dataset by phytosanitary class",
   "url": "https://data.mendeley.com/datasets/mfpxg4y65r/2",
-  "license": "CC BY 4.0"
+  "license": "CC BY 4.0",
+  "authors": "John Clark Santa Maria Pinedo, Universidad Nacional Mayor de San Marcos",
+  "doi": "10.17632/mfpxg4y65r.2"
  },
  "size_mb": 11.0,
  "export": {

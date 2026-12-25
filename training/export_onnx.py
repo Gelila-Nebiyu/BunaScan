@@ -20,7 +20,8 @@ from onnx import helper, numpy_helper
 from model import Classifier, WithCam, build
 
 SIZE = 224
-DEFAULT_DATASET = {"name": "Coffee leaf dataset by phytosanitary class", "url": "https://data.mendeley.com/datasets/mfpxg4y65r/2", "license": "CC BY 4.0"}
+DEFAULT_DATASET = {"name": "Coffee leaf dataset by phytosanitary class", "url": "https://data.mendeley.com/datasets/mfpxg4y65r/2", "license": "CC BY 4.0",
+                   "authors": "John Clark Santa Maria Pinedo, Universidad Nacional Mayor de San Marcos", "doi": "10.17632/mfpxg4y65r.2"}
 
 
 def quantize_weights(proto: onnx.ModelProto) -> None:

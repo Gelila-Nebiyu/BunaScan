@@ -20,7 +20,7 @@ export type ModelInfo = {
   size_mb: number;
   export: { weights?: string; max_probability_difference: number; same_prediction: string };
   metrics?: Metrics;
-  dataset?: { name: string; url: string; license: string };
+  dataset?: { name: string; url: string; license: string; authors?: string; doi?: string };
 };
 
 export type Prediction = {

@@ -48,5 +48,5 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="web/public/samples")
     ap.add_argument("--per-class", type=int, default=3)
     ap.add_argument("--side", type=int, default=480, help="longest side in pixels")
-    ap.add_argument("--credit", default="Coffee leaf dataset by phytosanitary class, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2")
+    ap.add_argument("--credit", default="John Clark Santa Maria Pinedo, Coffee leaf dataset by phytosanitary class, Mendeley Data v2, doi:10.17632/mfpxg4y65r.2, CC BY 4.0, https://data.mendeley.com/datasets/mfpxg4y65r/2 (resized to 320 px, saved as JPEG)")
     main(ap.parse_args())

@@ -12,12 +12,12 @@ export function Plate({ photo, pred, shown, blend, busy }: { photo: Photo; pred:
 
   const ratio = photo.w / photo.h;
   return (
-    <div className="hud mx-auto w-full rounded-2xl" style={{ maxWidth: ratio >= 1 ? 640 : 460 * ratio + 80 }}>
-      <i className="hud-c tl" /><i className="hud-c tr" /><i className="hud-c bl" /><i className="hud-c br" />
-      <div className={`relative overflow-hidden rounded-2xl bg-deep ${busy ? "scanning" : ""}`} style={{ aspectRatio: `${photo.w} / ${photo.h}`, maxHeight: "68vh" }}>
-        <img src={photo.src} alt="The leaf photo you chose" className="block size-full object-fill" />
-        <canvas ref={canvas} aria-hidden data-testid="heat" className="absolute inset-0 size-full" style={{ opacity: pred ? blend : 0 }} />
-      </div>
+    <div
+      className={`relative mx-auto w-full overflow-hidden rounded-xl border border-line bg-deep ${busy ? "reading" : ""}`}
+      style={{ maxWidth: ratio >= 1 ? 640 : 460 * ratio + 80, aspectRatio: `${photo.w} / ${photo.h}`, maxHeight: "68vh" }}
+    >
+      <img src={photo.src} alt="The leaf photo you chose" className="block size-full object-fill" />
+      <canvas ref={canvas} aria-hidden data-testid="heat" className="absolute inset-0 size-full" style={{ opacity: pred ? blend : 0 }} />
     </div>
   );
 }

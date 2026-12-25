@@ -62,7 +62,7 @@ export function Hero({ info }: { info: ModelInfo | null }) {
     ["Offline", "after the first visit"],
   ];
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 lg:pt-14">
+    <section className="mx-auto max-w-6xl px-4 pb-10 pt-8 font-sans sm:px-6 lg:pt-14">
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm text-muted">

@@ -8,8 +8,46 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <title>BunaScan: coffee leaf check</title>
+    <!-- Painted before any script runs, so a slow or failed start shows the dark page and a message, never a blank white one. -->
+    <style>
+      html, body { margin: 0; background: #050e13; color: #e7f2ed; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .boot { max-width: 36rem; margin: 18vh auto 0; padding: 0 1.25rem; line-height: 1.6; }
+      .boot h1 { font-size: 1.5rem; margin: 0 0 .75rem; }
+      .boot p, .boot pre { color: #b4c7c0; }
+      .boot pre { white-space: pre-wrap; word-break: break-word; font-size: .85rem; }
+      .boot a { color: #62f3b4; }
+    </style>
+    <script>
+      (function () {
+        function show(detail) {
+          var root = document.getElementById("root");
+          if (!root || root.firstChild) return; // the app has started, nothing to report
+          var box = document.createElement("div");
+          box.className = "boot";
+          var h = document.createElement("h1");
+          h.textContent = "BunaScan could not start";
+          var p = document.createElement("p");
+          p.textContent = "Reload the page. If it still fails, try a recent version of Chrome, Edge, Firefox or Safari, and send the line below when you report the problem.";
+          var pre = document.createElement("pre");
+          pre.textContent = detail;
+          var a = document.createElement("a");
+          a.href = "https://github.com/Gelila-Nebiyu/bunascan/issues";
+          a.textContent = "Report a problem";
+          box.appendChild(h); box.appendChild(p); box.appendChild(pre); box.appendChild(a);
+          root.appendChild(box);
+        }
+        // capture phase: also catches a script or stylesheet that failed to download
+        window.addEventListener("error", function (e) {
+          var t = e.target;
+          show(t && (t.src || t.href) ? "Could not load " + (t.src || t.href) : String(e.message || "Unknown error"));
+        }, true);
+        window.addEventListener("unhandledrejection", function (e) { show(String(e.reason)); });
+        window.setTimeout(function () { show("The app did not finish loading within 10 seconds."); }, 10000);
+      })();
+    </script>
   </head>
   <body>
+    <noscript><div class="boot"><h1>BunaScan needs JavaScript</h1><p>The leaf check runs inside your browser, so JavaScript has to be on. Turn it on and reload the page.</p></div></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

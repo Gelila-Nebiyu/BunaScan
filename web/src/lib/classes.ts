@@ -7,5 +7,5 @@ const COLOURS: Record<string, string> = {
   cercospora: "var(--coral)",
   phoma: "var(--coral)",
 };
-export const UNSURE = "var(--lilac)";
+export const UNSURE = "var(--sand)";
 export const classColour = (key: string) => COLOURS[key] ?? "var(--amber)";

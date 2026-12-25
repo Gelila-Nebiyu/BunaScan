@@ -84,5 +84,8 @@ The live demo rebuilds automatically when files in `web/` change.
 - **`git push` says "Repository not found" or asks for a password:** the remote name must match your account and repository exactly. Check with `git remote -v`. Sign in again when the browser window appears.
 - **`git push` is rejected ("fetch first"):** you ticked "Add a README" when creating the repository. Easiest fix: delete the repository on GitHub (Settings > Danger Zone) and create it again empty.
 - **Actions run is red:** open the failed run and read the last red lines. Send them to me.
-- **The live page shows a blank page or a 404:** make sure Pages Source is **GitHub Actions** (step 7) and the repository is named exactly `bunascan`.
+- **The live page shows your README instead of the app:** Pages Source must be **GitHub Actions**, not "Deploy from a branch". Change it, then re-run the latest **Deploy to Pages** run.
+- **The live page is blank or white:** press `Ctrl + Shift + R` to bypass the old cached copy. The app now shows a short error message instead of a blank page, so if you see one, send that line when you ask for help. Without a message, open the browser console (`F12`, then *Console*) and send the red lines.
+- **Capital letters in the address:** the site uses relative links, so `/bunascan/` and `/BunaScan/` both work, and so does renaming the repository. The address shown on the Pages settings screen is the one to share.
+- **"Node.js 20 is deprecated" in the Actions log:** a warning about GitHub's own helper steps. It does not stop the deploy.
 - **The page says "The model file isn't installed":** `web/public/model/model.onnx` and `model.json` were not uploaded. Run `git status` and check they are listed under `web/public/model/`.

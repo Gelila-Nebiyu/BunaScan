@@ -13,7 +13,7 @@ Image classifier that labels a photo of one coffee leaf as healthy, leaf rust or
 - Judging a whole farm from a handful of photos.
 
 ## Data
-Default dataset: *Coffee leaf dataset by phytosanitary class* (Mendeley Data, CC BY 4.0): 1,500 natural-light photos of single Arabica leaves, 500 per class, each picked leaf lying flat on a plain light background. Collected in Peru. Photos are shrunk (longest side 320 px or less, JPEG) by `prepare_subset.py` so the project stays small; near-duplicates are detected with a perceptual hash and kept in one split.
+Default dataset: *Coffee leaf dataset by phytosanitary class* by John Clark Santa Maria Pinedo, Universidad Nacional Mayor de San Marcos, Lima (Mendeley Data, version 2, doi:10.17632/mfpxg4y65r.2, CC BY 4.0): 1,500 natural-light photos of single Arabica leaves, 500 per class, each picked leaf lying flat on a plain light background. Collected in Peru. Photos are shrunk (longest side 320 px or less, JPEG) by `prepare_subset.py` so the project stays small; near-duplicates are detected with a perceptual hash and kept in one split.
 
 ## Training and evaluation
 Stratified 70/15/15 split by class, whole near-duplicate groups assigned together. Two-phase fine-tuning, label smoothing 0.1, augmentation for colour, blur, rotation, scale and occlusion, plus imitation of bad photos (sideways, grain, JPEG, low resolution, colour casts) and random replacement of the plain background behind the leaf. Best epoch chosen on validation macro-F1. The test split is evaluated once. The "not sure" cut-off is chosen on validation data. Measured numbers are written by `training/evaluate.py` into the README Results section and into `web/public/model/model.json`, so the model card does not repeat them and cannot disagree with them.
@@ -26,4 +26,6 @@ Stratified 70/15/15 split by class, whole near-duplicate groups assigned togethe
 - Only whole-leaf photos were tested. Photos of branches, fruit or the whole tree are out of scope.
 
 ## Ethical notes
-Photos are processed on the device and never uploaded. No personal data is collected. Contributing local photos to improve the model should only happen with the contributor's informed consent and a clear licence.
+Photos are processed on the device and never uploaded. No personal data is collected, and the site sets no cookies.
+
+**Licence note on the starting weights.** The fine-tuning started from timm's ImageNet-trained MobileNetV3 weights, whose model card states Apache-2.0. ImageNet itself is distributed under terms for non-commercial research, and it is not settled to the author's satisfaction what that means for a model fine-tuned from such weights. Treat this model as suitable for education, research and free use, and get advice before selling it or building a paid product on it. Contributing local photos to improve the model should only happen with the contributor's informed consent and a clear licence.
