@@ -188,7 +188,7 @@ cd web && npm test                                                              
 
 ## Roadmap
 
-Amharic and Oromo interface text; more classes (leaf miner, Cercospora, coffee berry disease); a severity estimate; training on locally collected Ethiopian photos; on-device sample collection (with consent) to close the data gap.
+Amharic interface text; more classes (leaf miner, Cercospora, coffee berry disease); a severity estimate; training on locally collected Ethiopian photos; on-device sample collection (with consent) to close the data gap.
 
 ## Credits and licence
 
