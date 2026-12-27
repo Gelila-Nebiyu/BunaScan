@@ -3,8 +3,10 @@ import { describe, expect, it } from "vitest";
 
 // Reads the colour tokens from index.css and checks the text/background pairs the page actually uses (WCAG 2 AA: 4.5 for text).
 const css = readFileSync(new URL("../index.css", import.meta.url), "utf8");
-const token = (name: string) => {
-  const m = css.match(new RegExp(`--${name}:\\s*([^;]+);`));
+const light = css.match(/:root \{[^}]*\}/)?.[0] ?? "";
+const dark = css.match(/:root\[data-theme="dark"\] \{[^}]*\}/)?.[0] ?? "";
+const tokenIn = (block: string, name: string) => {
+  const m = block.match(new RegExp(`--${name}:\\s*([^;]+);`));
   if (!m) throw new Error(`token --${name} not found`);
   return m[1].trim();
 };
@@ -28,23 +30,24 @@ const ratio = (a: number[], b: number[]) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-describe("text contrast", () => {
-  const void_ = rgb(token("void"));
-  const surfaces: Record<string, [number, number, number, number]> = {
-    void: void_,
-    deep: rgb(token("deep")),
-    panel: over(token("panel"), void_),
-    "panel-strong": over(token("panel-strong"), void_),
-  };
-  const texts = ["ink", "muted", "mint", "amber", "coral", "sand"];
-  for (const [sName, bg] of Object.entries(surfaces)) {
-    for (const t of texts) {
-      it(`${t} on ${sName} is at least 4.5:1`, () => {
-        expect(ratio(rgb(token(t)), bg)).toBeGreaterThanOrEqual(4.5);
-      });
+for (const [theme, block] of [["white page", light], ["dark theme", dark]] as const) {
+  describe(`${theme}: text contrast`, () => {
+    const token = (n: string) => tokenIn(block, n);
+    const void_ = rgb(token("void"));
+    const surfaces: Record<string, [number, number, number, number]> = {
+      void: void_,
+      deep: rgb(token("deep")),
+      panel: over(token("panel"), void_),
+      "panel-strong": over(token("panel-strong"), void_),
+    };
+    // #8CB31D itself is only used for fills and lines; writing uses these
+    const texts = ["ink", "muted", "accent-text", "healthy", "amber", "coral", "sand"];
+    for (const [sName, bg] of Object.entries(surfaces)) {
+      for (const t of texts) {
+        it(`${t} on ${sName} is at least 4.5:1`, () => expect(ratio(rgb(token(t)), bg)).toBeGreaterThanOrEqual(4.5));
+      }
     }
-  }
-  it("dark text on the mint button is at least 4.5:1", () => {
-    expect(ratio(rgb(token("void")), rgb(token("mint")))).toBeGreaterThanOrEqual(4.5);
+    it("black text on the lime button is at least 4.5:1", () => expect(ratio(rgb("#0a0c09"), rgb(token("mint")))).toBeGreaterThanOrEqual(4.5));
+    it("the focus ring is at least 3:1 on the page", () => expect(ratio(rgb(token("focus")), void_)).toBeGreaterThanOrEqual(3));
   });
-});
+}

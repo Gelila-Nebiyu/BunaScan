@@ -6,6 +6,7 @@ import { predict, type Loaded } from "../lib/model";
 import { DATASET } from "../lib/site";
 import type { Prediction, Sample } from "../lib/types";
 import { Confidence } from "./Confidence";
+import { Heading } from "./Heading";
 import { Plate, type Photo } from "./Plate";
 
 export type Status = "loading" | "ready" | "missing" | "error";
@@ -24,7 +25,7 @@ async function toPhoto(blob: Blob): Promise<Photo> {
 
 const TIPS = ["Lay one leaf flat on plain white paper", "Use daylight, no flash, no hard shadow", "Hold steady so the leaf is sharp", "Show the top side and fill the frame"];
 
-const primary = "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-mint px-6 font-semibold text-void transition-transform hover:-translate-y-0.5 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40";
+const primary = "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-mint px-6 font-semibold text-on-mint transition-transform hover:-translate-y-0.5 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40";
 const quiet = "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border border-line px-6 font-medium transition-colors hover:border-mint has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40";
 
 export function Scanner({ model, status, samples }: { model: Loaded | null; status: Status; samples: Sample[] }) {
@@ -83,7 +84,7 @@ export function Scanner({ model, status, samples }: { model: Loaded | null; stat
 
   return (
     <section id="scan" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6">
-      <h2 className="prose-head text-4xl sm:text-5xl">Scan a leaf</h2>
+      <Heading className="text-4xl sm:text-5xl">Scan a leaf</Heading>
       <p className="mt-3 max-w-[56ch] text-lg text-muted">The model runs on this device. Your photo stays here, and nothing is uploaded.</p>
       <p role="status" className="sr-only">{spoken}</p>
 

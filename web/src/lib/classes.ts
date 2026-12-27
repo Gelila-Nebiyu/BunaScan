@@ -1,6 +1,6 @@
 /** Signal colour for each class, as CSS variables defined in index.css. */
 const COLOURS: Record<string, string> = {
-  healthy: "var(--mint)",
+  healthy: "var(--healthy)",
   rust: "var(--amber)",
   leaf_spot: "var(--coral)",
   miner: "var(--amber)",

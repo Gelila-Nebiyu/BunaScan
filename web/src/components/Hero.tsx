@@ -32,21 +32,21 @@ function Specimen() {
       <defs>
         <clipPath id="leaf"><path d={leaf} /></clipPath>
         <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--mint)" opacity="0.4" /></pattern>
-        <linearGradient id="beamfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#62f3b4" stopOpacity="0" /><stop offset="1" stopColor="#62f3b4" stopOpacity="0.55" /></linearGradient>
-        <radialGradient id="hot1"><stop offset="0" stopColor="#ffb454" stopOpacity="0.9" /><stop offset="1" stopColor="#ffb454" stopOpacity="0" /></radialGradient>
+        <linearGradient id="beamfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8cb31d" stopOpacity="0" /><stop offset="1" stopColor="#8cb31d" stopOpacity="0.7" /></linearGradient>
+        <radialGradient id="hot1"><stop offset="0" stopColor="#f0b64a" stopOpacity="0.9" /><stop offset="1" stopColor="#ffb454" stopOpacity="0" /></radialGradient>
         <radialGradient id="hot2"><stop offset="0" stopColor="#ff7b6b" stopOpacity="0.8" /><stop offset="1" stopColor="#ff7b6b" stopOpacity="0" /></radialGradient>
       </defs>
       {/* ruler ticks */}
       {Array.from({ length: 33 }, (_, i) => <line key={i} x1="6" x2={i % 4 === 0 ? 22 : 14} y1={30 + i * 18} y2={30 + i * 18} stroke="var(--line)" strokeWidth="1.5" />)}
-      <path d={leaf} fill="rgb(98 243 180 / 0.06)" stroke="var(--mint)" strokeOpacity="0.7" strokeWidth="1.6" />
+      <path d={leaf} fill="rgb(140 179 29 / 0.14)" stroke="var(--mint)" strokeOpacity="0.7" strokeWidth="1.6" />
       <g clipPath="url(#leaf)">
         <rect width="520" height="640" fill="url(#dots)" />
         <circle className="blob" cx="330" cy="330" r="95" fill="url(#hot1)" />
         <circle className="blob" cx="205" cy="470" r="70" fill="url(#hot2)" style={{ animationDelay: "-3s" }} />
-        <g className="beam"><rect x="0" y="0" width="520" height="90" fill="url(#beamfill)" /><rect x="0" y="88" width="520" height="2" fill="var(--mint)" /></g>
+        <g className="beam"><rect x="0" y="0" width="520" height="90" fill="url(#beamfill)" /><rect x="0" y="88" width="520" height="2" fill="#8cb31d" /></g>
       </g>
       <path d="M 260 36 L 260 612" stroke="var(--mint)" strokeOpacity="0.8" strokeWidth="2.4" fill="none" />
-      {veins().map((d, i) => <path key={i} d={d} stroke="var(--mint)" strokeOpacity="0.5" strokeWidth="1.5" fill="none" />)}
+      {veins().map((d, i) => <path key={i} d={d} stroke="#8cb31d" strokeOpacity="0.95" strokeWidth="1.5" fill="none" />)}
       {/* corner brackets */}
       {["M 12 52 V 12 H 52", "M 468 12 H 508 V 52", "M 12 588 V 628 H 52", "M 468 628 H 508 V 588"].map((d) => <path key={d} d={d} stroke="var(--mint)" strokeWidth="2.5" fill="none" strokeLinecap="round" />)}
     </svg>
@@ -75,8 +75,8 @@ export function Hero({ info }: { info: ModelInfo | null }) {
             Take a photo of one leaf. BunaScan names the likely disease and paints a heat map of the parts that decided its answer. It works with no signal, and it tells you when it is not sure.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#scan" className="inline-flex min-h-12 items-center rounded-full bg-mint px-7 font-semibold text-void transition-transform hover:-translate-y-0.5">Scan a leaf</a>
-            <a href="#abstract" className="inline-flex min-h-12 items-center rounded-full border border-line px-7 font-medium transition-colors hover:border-mint">Read the abstract</a>
+            <a href="#scan" className="inline-flex min-h-12 items-center rounded-full bg-mint px-7 font-semibold text-on-mint transition-transform hover:-translate-y-0.5">Scan a leaf</a>
+            <a href="#how" className="inline-flex min-h-12 items-center rounded-full border border-line px-7 font-medium transition-colors hover:border-mint">How it works</a>
           </div>
         </div>
         <div className="relative mx-auto aspect-[520/640] w-full max-w-[380px] lg:max-w-none">

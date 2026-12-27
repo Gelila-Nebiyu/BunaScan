@@ -4,19 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Photograph a coffee leaf and see which disease the model thinks it has, and where it looked. Runs in your browser, works offline." />
-    <meta name="theme-color" content="#050e13" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <title>BunaScan: coffee leaf check</title>
     <!-- Painted before any script runs, so a slow or failed start shows the dark page and a message, never a blank white one. -->
     <style>
-      html, body { margin: 0; background: #050e13; color: #e7f2ed; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      html, body { margin: 0; background: #ffffff; color: #0a0c09; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
       .boot { max-width: 36rem; margin: 18vh auto 0; padding: 0 1.25rem; line-height: 1.6; }
       .boot h1 { font-size: 1.5rem; margin: 0 0 .75rem; }
-      .boot p, .boot pre { color: #b4c7c0; }
+      .boot p, .boot pre { color: #2d3f0e; }
+      html[data-theme="dark"], html[data-theme="dark"] body { background: #0a0c09; color: #eef3df; }
+      html[data-theme="dark"] .boot p, html[data-theme="dark"] .boot pre { color: #b4bf9c; }
       .boot pre { white-space: pre-wrap; word-break: break-word; font-size: .85rem; }
-      .boot a { color: #62f3b4; }
+      .boot a { color: #2d3f0e; }
+      html[data-theme="dark"] .boot a { color: #8cb31d; }
     </style>
+    <script>
+      // choose the saved theme before the page paints, so there is no flash of the wrong colour
+      try { if (localStorage.getItem("bunascan-theme") === "dark") { document.documentElement.dataset.theme = "dark"; document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0a0c09"); } } catch (e) {}
+    </script>
     <script>
       (function () {
         function show(detail) {

@@ -17,7 +17,7 @@ export function OfflineBadge() {
   return (
     <span
       role="status"
-      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3 py-1 text-sm ${ready ? "border-mint/60 text-mint" : "border-line text-muted"}`}
+      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3 py-1 text-sm ${ready ? "border-mint/60 text-accent-text" : "border-line text-muted"}`}
     >
       <span aria-hidden className={`size-2 rounded-full ${ready ? "bg-mint" : "animate-pulse bg-muted"}`} />
       {ready ? "Works offline" : "Saving for offline…"}

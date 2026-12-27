@@ -34,7 +34,7 @@ def main(photo: str):
     docs.mkdir(exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch()
-        d = b.new_context(viewport={"width": 1280, "height": 860}, device_scale_factor=2).new_page()
+        d = b.new_context(viewport={"width": 1280, "height": 860}, device_scale_factor=2, reduced_motion="reduce").new_page()
         d.goto(url)
         d.wait_for_function("!document.querySelector('[data-testid=choose]').disabled", timeout=60000)
         d.set_input_files("[data-testid=choose]", photo)
@@ -44,7 +44,7 @@ def main(photo: str):
         d.screenshot(path=str(docs / "app-hero.png"))
         d.locator("#scan").screenshot(path=str(docs / "app-desktop.png"))
         d.locator("#evidence").screenshot(path=str(docs / "app-results.png"))
-        m = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True).new_page()
+        m = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, reduced_motion="reduce").new_page()
         m.goto(url)
         m.wait_for_function("!document.querySelector('[data-testid=choose]').disabled", timeout=60000)
         m.set_input_files("[data-testid=choose]", photo)

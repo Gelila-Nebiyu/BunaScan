@@ -10,7 +10,7 @@ Checked in a real browser (Chromium) while choosing a sample leaf, scanning it a
 |---|---|
 | Does it upload photos or send any data out? | No. Every request was a plain `GET` for the site's own files. No request carried a body. |
 | Does it contact other companies (fonts, analytics, maps, ads)? | No. Fonts are served from the site itself. The only outside party is GitHub, which hosts the page. |
-| Cookies, `localStorage`, IndexedDB, camera or location permission? | None are used. "Take a photo" opens the phone's own camera app through a file picker. |
+| Cookies, `localStorage`, IndexedDB, camera or location permission? | No cookies, no IndexedDB, no camera or location permission. `localStorage` holds one word, `bunascan-theme` ("dark"), only after the visitor picks the dark theme; it is a preference the visitor asked for, not tracking, and the privacy notice says so. Check this with a lawyer if you add anything else to storage. "Take a photo" opens the phone's own camera app through a file picker. |
 | What is stored on the visitor's device? | The service worker's cache (the app files and the model) so it works offline. No personal data. |
 | Accounts, forms, payments? | None. The only inputs are a photo picker and a heat-map slider. |
 
@@ -18,11 +18,11 @@ Result: no cookie banner is needed **as the site is built today**. A banner or c
 
 ## 2. Notices written for the site
 
-All three are in the page itself (section "Privacy, terms and credits", linked from the footer) and say only what is true of the build above.
+All of them open from the footer links (Privacy, Terms, Accessibility, Credits) in a panel, and are not part of the home page itself and say only what is true of the build above.
 
 - **Privacy and cookies:** collects nothing, no cookies, photo stays on the device, what the offline cache holds, and that GitHub receives technical data such as the IP address when the page loads.
 - **Terms of use:** screening aid and not advice, no warranty, licences.
-- **Accessibility statement:** the target, what was done, and the known gaps (below).
+- **Accessibility statement:** the target, what was done, and the known gaps (below). The earlier gap about the moving animation is fixed: a "Pause motion" button in the footer stops all animation and smooth scrolling (kept in memory only, nothing is stored), and the OS reduced-motion setting does the same.
 - **Credits and licences:** the dataset credit in the form CC BY 4.0 asks for, and the software and font licences (`licenses.txt`, also in `THIRD_PARTY_NOTICES.md`).
 
 ## 3. Forms and consent
@@ -58,6 +58,9 @@ Automated check with axe-core (WCAG 2.0, 2.1 and 2.2 A/AA plus best practice): *
 | Leaf illustration and app icon | Drawn for this project. | None. |
 | Fonts (Atkinson Hyperlegible Next, Newsreader, Instrument Sans, Unbounded, Noto Serif Ethiopic) | SIL Open Font Licence 1.1. Free to embed on a website. Licence texts shipped in `licenses.txt`. | None. |
 | Pretrained MobileNetV3 weights | The timm model card says Apache-2.0, trained on ImageNet. ImageNet's own terms are for non-commercial research. | **Lawyer question 5.** Fine for a free educational project. |
+| GSAP | GreenSock "Standard no charge" licence. Free for this use, but not open source. | **Lawyer question 12.** |
+| Lenis | MIT. | None. |
+| React Bits Waves (copied file) | MIT with the Commons Clause: usable inside a site, not resellable as components. The file carries the notice and are excluded from the repo's MIT. | **Lawyer question 12.** |
 | Name "BunaScan" | Not searched. | Quick trademark search before putting it on anything commercial. |
 
 ## 5. Claims on the site
@@ -92,6 +95,7 @@ Nothing is sold, so no refund policy is needed. Contact is the GitHub issues pag
 6. Is my credit for the CC BY 4.0 photos complete (author, title, source, licence, changes)? Does training a model on them make the model an "adaptation" that needs anything more?
 7. If I later collect visitors' photos to improve the model: which lawful basis and consent wording, how long to keep them, what to do about GPS data inside photos, and what rules apply to sending data abroad?
 8. If I add analytics, adverts, a feedback form or an email list: what consent and notices do I need, and do EU or UK rules apply to visitors from there even though I am not selling anything?
-9. Is any accessibility law relevant to a free project like this (for example EU rules for consumer services, or US website claims), and do I need a formal conformance report or a pause control for the animation?
+9. Is any accessibility law relevant to a free project like this (for example EU rules for consumer services, or US website claims), and do I need a formal conformance report or a pause control for the animation (one now exists in the footer)?
 10. Can I run a project that might become a business on GitHub Pages, or do their terms require another host once it earns money?
 11. Is "BunaScan" free to use as a name, and does the MIT licence on the code fit with the licences on the photos and the model?
+12. GSAP's standard no-charge licence and React Bits' Commons Clause both have conditions. Do they allow this public MIT repository, and a later paid or commercial version of BunaScan?

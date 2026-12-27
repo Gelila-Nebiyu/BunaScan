@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 /* the first screen keeps its original pair: Unbounded for the headline, Instrument Sans for its text */
 @import "@fontsource-variable/instrument-sans";
 @import "@fontsource-variable/unbounded";
@@ -8,19 +9,59 @@
 @import "@fontsource-variable/noto-serif-ethiopic";
 
 :root {
-  color-scheme: dark;
-  --void: #050e13;
-  --deep: #0a1a21;
-  --panel: rgb(214 255 238 / 0.045);
-  --panel-strong: rgb(214 255 238 / 0.08);
-  --line: rgb(190 255 226 / 0.14);
-  --ink: #e7f2ed;
-  --muted: #8ea8a0;
-  --mint: #62f3b4;
-  --amber: #ffb454;
-  --coral: #ff7b6b;
-  --sand: #d9d2b8;
+  color-scheme: light;
+  /* white page. #8CB31D is the only green; black, moss-black and olive are for writing. Boxes are frosted glass over soft lime shapes. */
+  --void: #ffffff;
+  --deep: #ffffff;
+  --panel: rgb(255 255 255 / 0.5);
+  --panel-strong: rgb(255 255 255 / 0.8);
+  --line: rgb(10 12 9 / 0.16);
+  --ink: #0a0c09;
+  --muted: #2d3f0e;
+  --mint: #8cb31d;
+  --mint-soft: #8cb31d;
+  --mint-bright: #8cb31d;
+  --accent-text: #2d3f0e;
+  --healthy: #2d3f0e;
+  --focus: #2d3f0e;
+  /* warnings and errors keep their own warm colours so they never look like the brand */
+  --amber: #8a4f00;
+  --coral: #a8321f;
+  --sand: #5c5320;
+  --glass-bg: rgb(255 255 255 / 0.45);
+  --glass-border: rgb(255 255 255 / 0.85);
+  --glass-shadow: 0 10px 34px rgb(10 12 9 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --dash: rgb(10 12 9 / 0.3);
+  --wash: none;
 }
+
+/* dark theme, chosen with the button in the header: the whole page goes black */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --void: #0a0c09;
+  --deep: #1b1f1a;
+  --panel: rgb(140 179 29 / 0.09);
+  --panel-strong: rgb(140 179 29 / 0.17);
+  --line: rgb(140 179 29 / 0.32);
+  --ink: #eef3df;
+  --muted: #b4bf9c;
+  --mint: #8cb31d;
+  --mint-soft: #2d3f0e;
+  --mint-bright: #8cb31d;
+  --accent-text: #8cb31d;
+  --healthy: #8cb31d;
+  --focus: #8cb31d;
+  --amber: #f0b64a;
+  --coral: #ff9b86;
+  --sand: #dcd6b0;
+  --glass-bg: rgb(27 31 26 / 0.55);
+  --glass-border: rgb(140 179 29 / 0.3);
+  --glass-shadow: 0 10px 34px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(140 179 29 / 0.18);
+  --dash: rgb(140 179 29 / 0.5);
+  --wash: radial-gradient(60rem 36rem at 90% -6rem, rgb(45 63 14 / 0.9), transparent 70%), radial-gradient(48rem 30rem at -8% 38rem, rgb(45 63 14 / 0.55), transparent 70%);
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-void: var(--void);
@@ -31,6 +72,10 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-on-mint: #0a0c09;
+  --color-accent-text: var(--accent-text);
+  --color-mint-bright: var(--mint-bright);
   --color-amber: var(--amber);
   --color-coral: var(--coral);
   --color-sand: var(--sand);
@@ -43,25 +88,20 @@
   --font-amharic: "Noto Serif Ethiopic Variable", serif;
 }
 
-html { background: var(--void); color: var(--ink); font-family: var(--font-body); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { background: var(--void); color: var(--ink); font-family: var(--font-body); -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; scrollbar-gutter: stable; }
+html.legal-open { overflow: hidden; }
 body { margin: 0; min-height: 100dvh; background: var(--void); line-height: 1.6; overflow-x: hidden; }
-::selection { background: var(--mint); color: var(--void); }
-:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
+::selection { background: var(--mint); color: #0a0c09; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 8px; }
 /* the file pickers are visually hidden, so their label shows the keyboard focus instead */
-label:has(> input:focus-visible) { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 9999px; }
+label:has(> input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 9999px; }
 
-/* a faint measurement grid behind the top of the page, fading out down it */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px; opacity: 0.35;
-  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 10%, transparent 75%);
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 10%, transparent 75%);
-}
+html { background-image: var(--wash); background-repeat: no-repeat; }
 
-/* plain surfaces for the sections below the first screen */
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
-.dropzone { background: var(--deep); border: 1.5px dashed rgb(190 255 226 / 0.35); border-radius: 12px; }
+/* frosted glass boxes */
+.card, .dropzone { background: var(--glass-bg); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); border-radius: 12px; }
+.dropzone { border: 1.5px dashed var(--dash); }
 .prose-head { font-family: var(--font-head); font-optical-sizing: auto; font-weight: 500; letter-spacing: -0.012em; line-height: 1.12; }
 
 input[type="range"] { accent-color: var(--mint); width: 100%; height: 28px; }
@@ -75,6 +115,17 @@ input[type="range"] { accent-color: var(--mint); width: 100%; height: 28px; }
 /* while the model reads a photo: the photo simply dims, with the words "Reading the leaf" beside it */
 .reading img { opacity: 0.55; transition: opacity .2s; }
 
+/* headings that rise out of a mask: leave room so letters with tails (g, y) are not clipped */
+.line-mask { padding-block: 0.12em; margin-block: -0.12em; }
+
+/* the privacy, terms and credits panel */
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px) scale(0.985); } }
+@keyframes backdrop-in { from { opacity: 0; } }
+dialog.legal[open] { animation: panel-in 0.2s ease-out; }
+dialog.legal[open]::backdrop { animation: backdrop-in 0.2s ease-out; }
+
+/* "Pause motion" button, or the device's reduce-motion setting: no animation or transition anywhere */
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
